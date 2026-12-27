@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+install-manifest.json
+.cache/
+agent-evals-world-*/
+results/*.raw.jsonl
+results/*.steps.jsonl
+pytest-of-*/

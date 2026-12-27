@@ -1,0 +1,30 @@
+{
+  "variant": "probe",
+  "model": "deepseek-flash",
+  "max_steps": 12,
+  "tasks": 2,
+  "passed": 2,
+  "completion_rate": 1.0,
+  "mean_steps": 4.5,
+  "mean_steps_passed": 4.5,
+  "mean_tool_calls": 4.5,
+  "undefined_name_errors": 0,
+  "error_types": {},
+  "total_tokens": 26089,
+  "by_category": {
+    "sql-basic": {
+      "total": 1,
+      "passed": 1,
+      "steps": 2,
+      "completion_rate": 1.0,
+      "mean_steps": 2.0
+    },
+    "multi": {
+      "total": 1,
+      "passed": 1,
+      "steps": 7,
+      "completion_rate": 1.0,
+      "mean_steps": 7.0
+    }
+  }
+}

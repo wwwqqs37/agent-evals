@@ -1,0 +1,47 @@
+{
+  "variant": "baseline",
+  "model": "deepseek-flash",
+  "max_steps": 12,
+  "tasks": 30,
+  "passed": 29,
+  "completion_rate": 0.9667,
+  "mean_steps": 4.467,
+  "mean_steps_passed": 4.379,
+  "mean_tool_calls": 4.267,
+  "undefined_name_errors": 0,
+  "error_types": {
+    "AgentParsingError": 6,
+    "AgentExecutionError": 1
+  },
+  "total_tokens": 406145,
+  "by_category": {
+    "sql-basic": {
+      "total": 10,
+      "passed": 10,
+      "steps": 43,
+      "completion_rate": 1.0,
+      "mean_steps": 4.3
+    },
+    "sql-agg": {
+      "total": 8,
+      "passed": 8,
+      "steps": 39,
+      "completion_rate": 1.0,
+      "mean_steps": 4.875
+    },
+    "kb": {
+      "total": 4,
+      "passed": 4,
+      "steps": 8,
+      "completion_rate": 1.0,
+      "mean_steps": 2.0
+    },
+    "multi": {
+      "total": 8,
+      "passed": 7,
+      "steps": 44,
+      "completion_rate": 0.875,
+      "mean_steps": 5.5
+    }
+  }
+}

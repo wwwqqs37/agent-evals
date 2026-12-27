@@ -1,0 +1,24 @@
+{
+  "variant": "tuned2-retry",
+  "model": "deepseek-flash",
+  "max_steps": 12,
+  "tasks": 3,
+  "passed": 3,
+  "completion_rate": 1.0,
+  "mean_steps": 4.333,
+  "mean_steps_passed": 4.333,
+  "mean_tool_calls": 4.333,
+  "undefined_name_errors": 0,
+  "recovered_steps": 1,
+  "error_types": {},
+  "total_tokens": 36580,
+  "by_category": {
+    "multi": {
+      "total": 3,
+      "passed": 3,
+      "steps": 13,
+      "completion_rate": 1.0,
+      "mean_steps": 4.333
+    }
+  }
+}
