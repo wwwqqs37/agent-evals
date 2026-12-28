@@ -1,0 +1,28 @@
+{
+  "variant": "bu-taskD",
+  "model": "deepseek-flash",
+  "task_id": "books-young-adult-under-20",
+  "task": "Open https://books.toscrape.com/, go to the 'Young Adult' category, look at every page of that category, and count how many books cost less than £20. Answer with the number only, no extra words.",
+  "ground_truth": "10",
+  "allowed_domains": [
+    "books.toscrape.com"
+  ],
+  "max_steps": 14,
+  "timeout": 420.0,
+  "vision": false,
+  "headless": true,
+  "cdp_url": "http://127.0.0.1:9335",
+  "runs": 20,
+  "passed": 20,
+  "success_rate": 1.0,
+  "categories": {
+    "correct": 20
+  },
+  "mean_steps": 5.8,
+  "mean_seconds": 27.09,
+  "judged_runs": 20,
+  "judge_agreement": 1.0,
+  "judge_false_positives": 0,
+  "judge_false_negatives": 0,
+  "failure_reasons": []
+}

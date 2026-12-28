@@ -1,0 +1,58 @@
+{
+  "variant": "locomo-k20",
+  "model": "deepseek-flash",
+  "embedder": "BAAI/bge-small-en-v1.5",
+  "top_k": 20,
+  "chunk_chars": 8000,
+  "conversations": 10,
+  "questions": 60,
+  "ingest_report": {},
+  "arms": {
+    "memory": {
+      "questions": 60,
+      "correct": 34,
+      "accuracy": 0.5667,
+      "mean_f1": 0.3688,
+      "unknown_rate": 0.2833,
+      "mean_prompt_tokens": 766.0,
+      "total_prompt_tokens": 45960,
+      "judge_fallbacks": 2,
+      "by_category": {
+        "temporal": {
+          "total": 12,
+          "correct": 7,
+          "accuracy": 0.5833
+        },
+        "open-domain": {
+          "total": 12,
+          "correct": 3,
+          "accuracy": 0.25
+        },
+        "multi-hop": {
+          "total": 12,
+          "correct": 6,
+          "accuracy": 0.5
+        },
+        "single-hop": {
+          "total": 12,
+          "correct": 8,
+          "accuracy": 0.6667
+        },
+        "adversarial": {
+          "total": 12,
+          "correct": 10,
+          "accuracy": 0.8333
+        }
+      }
+    }
+  },
+  "ingest": {
+    "calls": 101,
+    "prompt_tokens": 1053374,
+    "completion_tokens": null,
+    "truncated": 7,
+    "note": "来自 --ingest-only 阶段的日志；该阶段只打印了输入 token，输出 token 未单独记录"
+  },
+  "judge_prompt_tokens": 11090,
+  "answer_completion_tokens": 5136
+}

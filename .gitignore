@@ -8,3 +8,6 @@ agent-evals-world-*/
 results/*.raw.jsonl
 results/*.steps.jsonl
 pytest-of-*/
+.venv-bu/
+fastembed_cache/
+browser-use-*/

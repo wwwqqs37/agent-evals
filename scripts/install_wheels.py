@@ -23,6 +23,7 @@ import zipfile
 from pathlib import Path
 
 API = "https://pypi.org/pypi/{name}/json"
+API_VERSION = "https://pypi.org/pypi/{name}/{version}/json"
 TIMEOUT = 60
 REQUIREMENT = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(\[[^\]]*\])?\s*([^;]*)(?:;.*)?$")
 
@@ -96,11 +97,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--site", required=True, help="目标 site-packages 目录")
     parser.add_argument("--seed", nargs="*", default=[], help="要安装的包名")
     parser.add_argument("--no-deps", action="store_true", help="不递归安装依赖")
+    parser.add_argument("--pin", nargs="*", default=[], help="固定版本，写成 name==version")
     parser.add_argument("--manifest", default="install-manifest.json")
     arguments = parser.parse_args(argv)
 
     site = Path(arguments.site).resolve()
     site.mkdir(parents=True, exist_ok=True)
+
+    pins: dict[str, str] = {}
+    for entry in arguments.pin:
+        if "==" not in entry:
+            raise SystemExit(f"--pin 需要写成 name==version，收到：{entry}")
+        name, _, version = entry.partition("==")
+        pins[name.strip().lower().replace("_", "-")] = version.strip()
 
     installed: dict[str, str] = {}
     skipped: dict[str, str] = {}
@@ -113,8 +122,10 @@ def main(argv: list[str] | None = None) -> int:
         if key in seen:
             continue
         seen.add(key)
+        pinned = pins.get(key)
+        url = API_VERSION.format(name=name, version=pinned) if pinned else API.format(name=name)
         try:
-            data = fetch_json(API.format(name=name))
+            data = fetch_json(url)
         except urllib.error.HTTPError as error:
             skipped[name] = f"HTTP {error.code}"
             continue

@@ -1,0 +1,27 @@
+{
+  "variant": "bu-v1",
+  "model": "deepseek-flash",
+  "task": "Open https://quotes.toscrape.com/ and navigate to page 3 of the quotes. Report the author of the first quote on page 3. Answer with the author name only, no extra words.",
+  "ground_truth": "Pablo Neruda",
+  "allowed_domains": [
+    "quotes.toscrape.com"
+  ],
+  "max_steps": 10,
+  "timeout": 300.0,
+  "vision": false,
+  "headless": true,
+  "cdp_url": "http://127.0.0.1:9335",
+  "runs": 20,
+  "passed": 20,
+  "success_rate": 1.0,
+  "categories": {
+    "correct": 20
+  },
+  "mean_steps": 4.55,
+  "mean_seconds": 37.99,
+  "judged_runs": 20,
+  "judge_agreement": 1.0,
+  "judge_false_positives": 0,
+  "judge_false_negatives": 0,
+  "failure_reasons": []
+}

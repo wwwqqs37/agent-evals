@@ -1,0 +1,7 @@
+﻿{
+    "calls":  101,
+    "prompt_tokens":  1053374,
+    "completion_tokens":  null,
+    "truncated":  7,
+    "note":  "来自 --ingest-only 阶段的日志；该阶段只打印了输入 token，输出 token 未单独记录"
+}

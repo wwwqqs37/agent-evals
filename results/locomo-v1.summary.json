@@ -1,0 +1,132 @@
+{
+  "variant": "locomo-v1",
+  "model": "deepseek-flash",
+  "embedder": "BAAI/bge-small-en-v1.5",
+  "top_k": 10,
+  "chunk_chars": 8000,
+  "conversations": 10,
+  "questions": 60,
+  "ingest_report": {},
+  "arms": {
+    "none": {
+      "questions": 60,
+      "correct": 12,
+      "accuracy": 0.2,
+      "mean_f1": 0.0553,
+      "unknown_rate": 1.0,
+      "mean_prompt_tokens": 124.1,
+      "total_prompt_tokens": 7444,
+      "judge_fallbacks": 0,
+      "by_category": {
+        "temporal": {
+          "total": 12,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "open-domain": {
+          "total": 12,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "multi-hop": {
+          "total": 12,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "single-hop": {
+          "total": 12,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "adversarial": {
+          "total": 12,
+          "correct": 12,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "memory": {
+      "questions": 60,
+      "correct": 32,
+      "accuracy": 0.5333,
+      "mean_f1": 0.3633,
+      "unknown_rate": 0.4,
+      "mean_prompt_tokens": 446.8,
+      "total_prompt_tokens": 26805,
+      "judge_fallbacks": 3,
+      "by_category": {
+        "temporal": {
+          "total": 12,
+          "correct": 6,
+          "accuracy": 0.5
+        },
+        "open-domain": {
+          "total": 12,
+          "correct": 2,
+          "accuracy": 0.1667
+        },
+        "multi-hop": {
+          "total": 12,
+          "correct": 5,
+          "accuracy": 0.4167
+        },
+        "single-hop": {
+          "total": 12,
+          "correct": 8,
+          "accuracy": 0.6667
+        },
+        "adversarial": {
+          "total": 12,
+          "correct": 11,
+          "accuracy": 0.9167
+        }
+      }
+    },
+    "full": {
+      "questions": 60,
+      "correct": 30,
+      "accuracy": 0.5,
+      "mean_f1": 0.4184,
+      "unknown_rate": 0.1667,
+      "mean_prompt_tokens": 19119.7,
+      "total_prompt_tokens": 1147183,
+      "judge_fallbacks": 3,
+      "by_category": {
+        "temporal": {
+          "total": 12,
+          "correct": 6,
+          "accuracy": 0.5
+        },
+        "open-domain": {
+          "total": 12,
+          "correct": 3,
+          "accuracy": 0.25
+        },
+        "multi-hop": {
+          "total": 12,
+          "correct": 6,
+          "accuracy": 0.5
+        },
+        "single-hop": {
+          "total": 12,
+          "correct": 8,
+          "accuracy": 0.6667
+        },
+        "adversarial": {
+          "total": 12,
+          "correct": 7,
+          "accuracy": 0.5833
+        }
+      }
+    }
+  },
+  "ingest": {
+    "calls": 101,
+    "prompt_tokens": 1053374,
+    "completion_tokens": null,
+    "truncated": 7,
+    "note": "来自 --ingest-only 阶段的日志；该阶段只打印了输入 token，输出 token 未单独记录"
+  },
+  "judge_prompt_tokens": 33306,
+  "answer_completion_tokens": 14481
+}

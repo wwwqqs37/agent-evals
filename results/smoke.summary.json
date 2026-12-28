@@ -1,0 +1,137 @@
+{
+  "variant": "smoke",
+  "model": "deepseek-flash",
+  "embedder": "BAAI/bge-small-en-v1.5",
+  "top_k": 10,
+  "chunk_chars": 8000,
+  "conversations": 1,
+  "questions": 5,
+  "ingest_report": {
+    "conv-26": {
+      "chunks": 8,
+      "added": 2,
+      "resumed_from": 6
+    }
+  },
+  "arms": {
+    "none": {
+      "questions": 5,
+      "correct": 1,
+      "accuracy": 0.2,
+      "mean_f1": 0.0444,
+      "unknown_rate": 1.0,
+      "mean_prompt_tokens": 121.2,
+      "total_prompt_tokens": 606,
+      "judge_fallbacks": 0,
+      "by_category": {
+        "temporal": {
+          "total": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "open-domain": {
+          "total": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "multi-hop": {
+          "total": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "single-hop": {
+          "total": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "adversarial": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "memory": {
+      "questions": 5,
+      "correct": 4,
+      "accuracy": 0.8,
+      "mean_f1": 0.7016,
+      "unknown_rate": 0.2,
+      "mean_prompt_tokens": 503.6,
+      "total_prompt_tokens": 2518,
+      "judge_fallbacks": 1,
+      "by_category": {
+        "temporal": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "open-domain": {
+          "total": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "multi-hop": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "single-hop": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "adversarial": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "full": {
+      "questions": 5,
+      "correct": 3,
+      "accuracy": 0.6,
+      "mean_f1": 0.6571,
+      "unknown_rate": 0.0,
+      "mean_prompt_tokens": 14756.2,
+      "total_prompt_tokens": 73781,
+      "judge_fallbacks": 1,
+      "by_category": {
+        "temporal": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "open-domain": {
+          "total": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "multi-hop": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "single-hop": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "adversarial": {
+          "total": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  "ingest": {
+    "calls": 2,
+    "prompt_tokens": 21017,
+    "completion_tokens": 15238,
+    "truncated": 1
+  },
+  "judge_prompt_tokens": 2701,
+  "answer_completion_tokens": 776
+}
