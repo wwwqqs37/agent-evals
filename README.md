@@ -256,7 +256,24 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start_chrome.ps1 -Po
 
 ---
 
-## 四、注意
+## 四、统计显著性分析（Wilson CI / McNemar / Fisher）
+
+直接基于 `results/*.summary.json` 检验三大评测的统计显著性（零依赖 Python 标准库，完整报告见 [`results/stats_report.md`](results/stats_report.md)）：
+
+```bash
+python scripts/stats_report.py --out results/stats_report.md        # 基于边际汇总（含 Fréchet 敏感性界）
+python scripts/stats_report.py --raw results/locomo-v1.raw.jsonl    # 若本地有 raw.jsonl，追加精确配对 McNemar + Bootstrap
+python -m unittest discover -s tests -v                             # 运行统计工具单元测试
+```
+
+核心结论：
+- **`mem0 (32/60 = 53.3%)` vs `全文上下文 (30/60 = 50.0%)`**：差值仅 2 题；独立差值 Newcombe 95% CI `[-14.1%, 20.5%]`，Fisher `p = 0.8552`；遍历全部可行配对（`b - c = 2`），精确 McNemar `p ∈ [0.5000, 0.8957]`（**无论如何配对都不显著**）。若要以 `α=0.05`、功效 `80%` 检出 `3.3 pp` 差距，需每臂约 **3,527 题**。
+- **`smolagents_bench` 解析错误率**：`12/271 (4.4%)` → `1/251 (0.4%)`，双侧 Fisher 精确检验 **`p = 0.00333`**（**高度显著** `p < 0.01`）。
+- **`browser_use_eval` 零失败下界**：单任务 `20/20` 的 Wilson 95% CI 为 `[83.9%, 100.0%]`；合计 `80/80` 为 `[95.4%, 100.0%]`（仅限静态练习站）。
+
+---
+
+## 五、注意
 
 - 端点密钥只写进 `.env`（已被 `.gitignore` 忽略），不写进结果文件，也不打印；已核对所有已跟踪文件都不含密钥。
 - `tasks.json` 与 `results/*.summary.json` 入库；`results/*.raw.jsonl`（含模型原始输出）默认忽略。
